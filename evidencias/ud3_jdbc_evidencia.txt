@@ -1,0 +1,88 @@
+=====================================================================================
+  UD3 · LABORATORIO 1: CONEXIÓN Y CONSULTAS JDBC EN EL RETO CODENIX (MySQL 8.0)
+=====================================================================================
+
+[1] COMPROBACIÓN DE CONEXIÓN Y DISPONIBILIDAD DE LA BASE DE DATOS:
+    Conexión activa y verificada (SELECT 1): true
+    SGBD   : MySQL 8.0.44
+    Driver : MySQL Connector/J (mysql-connector-j-9.1.0 (Revision: cf2917ea44ae2e43a4514a33771035aa99de73bf))
+    URL    : jdbc:mysql://127.0.0.1:3307/codenix_reto?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    Usuario: root@localhost
+
+[2] CONSULTA DE TODOS LOS REGISTROS DE LA TABLA 'productos':
+       [#01] PROD-001 | Televisor QLED 4k 55 pulgadas      | Color: Marrón  |   499.88 EUR | Stock:  8 | cat_id=1
+       [#02] PROD-002 | PC Gaming Intel                    | Color: Marrón  |  2188.88 EUR | Stock: 20 | cat_id=2
+       [#03] PROD-003 | Placa base MSI                     | Color: Negro   |   189.90 EUR | Stock: 30 | cat_id=3
+       [#04] PROD-004 | Teclado gaming RGB                 | Color: Blanco  |    59.95 EUR | Stock: 35 | cat_id=1
+       [#05] PROD-005 | Procesador Intel Core i7           | Color: Plata   |   329.00 EUR | Stock: 16 | cat_id=3
+       [#06] PROD-006 | Tarjeta gráfica RTX 4060           | Color: Negro   |   319.90 EUR | Stock: 52 | cat_id=3
+       [#07] PROD-007 | Memoria RAM DDR5 16 GB             | Color: Negro   |    74.50 EUR | Stock: 12 | cat_id=3
+       [#08] PROD-008 | SSD NVMe 1 TB                      | Color: Negro   |    69.99 EUR | Stock: 21 | cat_id=3
+       [#09] PROD-009 | Monitor gaming 27 pulgadas 165 Hz  | Color: Negro   |   229.00 EUR | Stock:  4 | cat_id=1
+       [#10] PROD-010 | Ratón gaming inalámbrico           | Color: Blanco  |    39.90 EUR | Stock: 15 | cat_id=1
+       [#11] PROD-011 | Fuente de alimentación 750 W       | Color: Negro   |    99.95 EUR | Stock: 65 | cat_id=3
+       [#12] PROD-012 | Auriculares gaming con micrófono   | Color: Negro   |    49.90 EUR | Stock:  5 | cat_id=1
+    -> Total de productos recuperados: 12
+
+[3] BÚSQUEDA POR IDENTIFICADOR (PreparedStatement WHERE id = ?):
+  3.a) Identificador existente (id = 2):
+       [#02] PROD-002 | PC Gaming Intel                    | Color: Marrón  |  2188.88 EUR | Stock: 20 | cat_id=2 | "PC gaming con procesador Intel y refrigeración líquida."
+  3.b) Identificador inexistente (id = 999):
+       [SIN RESULTADOS] No existe ningún producto con id = 999 en la base de datos.
+
+[4] BÚSQUEDA PARAMETRIZADA POR ATRIBUTO SIGNIFICATIVO (LIKE sobre 'nombre'):
+  4.a) Término con coincidencias ('gaming'):
+       [#02] PROD-002 | PC Gaming Intel                    | Color: Marrón  |  2188.88 EUR | Stock: 20 | cat_id=2
+       [#04] PROD-004 | Teclado gaming RGB                 | Color: Blanco  |    59.95 EUR | Stock: 35 | cat_id=1
+       [#09] PROD-009 | Monitor gaming 27 pulgadas 165 Hz  | Color: Negro   |   229.00 EUR | Stock:  4 | cat_id=1
+       [#10] PROD-010 | Ratón gaming inalámbrico           | Color: Blanco  |    39.90 EUR | Stock: 15 | cat_id=1
+       [#12] PROD-012 | Auriculares gaming con micrófono   | Color: Negro   |    49.90 EUR | Stock:  5 | cat_id=1
+  4.b) Término sin coincidencias ('cuántico'):
+       [SIN RESULTADOS] La búsqueda parcial '%cuántico%' devolvió 0 filas (gestionado sin errores).
+  4.c) Término con comodín SQL literal ('100%'):
+       [SIN RESULTADOS] Comodín '%' escapado correctamente (0 falsos positivos).
+
+[5] BÚSQUEDA PARAMETRIZADA MULTICRITERIO (precio <= 100.00 EUR AND stock >= 15):
+       [#10] PROD-010 | Ratón gaming inalámbrico           | Color: Blanco  |    39.90 EUR | Stock: 15 | cat_id=1
+       [#04] PROD-004 | Teclado gaming RGB                 | Color: Blanco  |    59.95 EUR | Stock: 35 | cat_id=1
+       [#08] PROD-008 | SSD NVMe 1 TB                      | Color: Negro   |    69.99 EUR | Stock: 21 | cat_id=3
+       [#11] PROD-011 | Fuente de alimentación 750 W       | Color: Negro   |    99.95 EUR | Stock: 65 | cat_id=3
+
+[6] CONSULTAS DE RELACIONES MEDIANTE JOIN ('productos' <-> 'categorias'):
+  6.a) INNER JOIN completo (cada producto junto con el nombre de su categoría):
+       [#03] PROD-003 | Placa base MSI                     | Categoría: [id=3] Componentes  |   189.90 EUR | Stock: 30
+       [#05] PROD-005 | Procesador Intel Core i7           | Categoría: [id=3] Componentes  |   329.00 EUR | Stock: 16
+       [#06] PROD-006 | Tarjeta gráfica RTX 4060           | Categoría: [id=3] Componentes  |   319.90 EUR | Stock: 52
+       [#07] PROD-007 | Memoria RAM DDR5 16 GB             | Categoría: [id=3] Componentes  |    74.50 EUR | Stock: 12
+       [#08] PROD-008 | SSD NVMe 1 TB                      | Categoría: [id=3] Componentes  |    69.99 EUR | Stock: 21
+       [#11] PROD-011 | Fuente de alimentación 750 W       | Categoría: [id=3] Componentes  |    99.95 EUR | Stock: 65
+       [#01] PROD-001 | Televisor QLED 4k 55 pulgadas      | Categoría: [id=1] Periféricos  |   499.88 EUR | Stock:  8
+       [#04] PROD-004 | Teclado gaming RGB                 | Categoría: [id=1] Periféricos  |    59.95 EUR | Stock: 35
+       [#09] PROD-009 | Monitor gaming 27 pulgadas 165 Hz  | Categoría: [id=1] Periféricos  |   229.00 EUR | Stock:  4
+       [#10] PROD-010 | Ratón gaming inalámbrico           | Categoría: [id=1] Periféricos  |    39.90 EUR | Stock: 15
+       [#12] PROD-012 | Auriculares gaming con micrófono   | Categoría: [id=1] Periféricos  |    49.90 EUR | Stock:  5
+       [#02] PROD-002 | PC Gaming Intel                    | Categoría: [id=2] Sobremesas   |  2188.88 EUR | Stock: 20
+  6.b) INNER JOIN parametrizado filtrando por categoría ('Componentes'):
+       [#05] PROD-005 | Procesador Intel Core i7           | Categoría: Componentes  |   329.00 EUR | Stock: 16
+       [#06] PROD-006 | Tarjeta gráfica RTX 4060           | Categoría: Componentes  |   319.90 EUR | Stock: 52
+       [#03] PROD-003 | Placa base MSI                     | Categoría: Componentes  |   189.90 EUR | Stock: 30
+       [#11] PROD-011 | Fuente de alimentación 750 W       | Categoría: Componentes  |    99.95 EUR | Stock: 65
+       [#07] PROD-007 | Memoria RAM DDR5 16 GB             | Categoría: Componentes  |    74.50 EUR | Stock: 12
+       [#08] PROD-008 | SSD NVMe 1 TB                      | Categoría: Componentes  |    69.99 EUR | Stock: 21
+  6.c) LEFT JOIN + GROUP BY (incluye categorías con 0 productos como 'Portátiles'):
+       Categoría [#1] Periféricos   ->  5 productos | Stock total:  67 uds | Precio medio:   175.73 EUR
+       Categoría [#2] Sobremesas    ->  1 productos | Stock total:  20 uds | Precio medio:  2188.88 EUR
+       Categoría [#3] Componentes   ->  6 productos | Stock total: 196 uds | Precio medio:   180.54 EUR
+       Categoría [#4] Portátiles    ->  0 productos | Stock total:   0 uds | Precio medio:     0.00 EUR
+
+[7] COMPROBACIÓN DE GESTIÓN DE ERRORES DE CONEXIÓN:
+  7.a) Intento de conexión a puerto inalcanzable (127.0.0.1:3399, timeout 2s):
+       [OK - ERROR CAPTURADO] CommunicationsException [SQLState=08S01, ErrorCode=0]: Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+  7.b) Intento de conexión a base de datos inexistente en el servidor activo:
+       [OK - ERROR CAPTURADO] SQLException [SQLState=28000, ErrorCode=1045]: Access denied for user 'usuario_invalido'@'localhost' (using password: YES)
+
+=====================================================================================
+  FIN DE LAS COMPROBACIONES DEL LABORATORIO 1 (UD3 · JDBC)
+=====================================================================================

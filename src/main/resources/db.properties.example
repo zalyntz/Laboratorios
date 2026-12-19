@@ -1,0 +1,6 @@
+# Plantilla de conexión JDBC para MySQL 8.0 (sin credenciales reales en el repositorio).
+# Copia este archivo como 'db.properties' en esta misma carpeta y pon tus datos locales.
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/codenix_reto?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+db.user=<TU_USUARIO_MYSQL>
+db.password=<TU_PASSWORD_MYSQL>
