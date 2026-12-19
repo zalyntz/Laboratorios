@@ -1,0 +1,30 @@
+# Credenciales locales (no subir al repositorio compartido)
+db.properties
+**/db.properties
+.env
+*.env
+
+# Datos y scripts auxiliares locales
+.mysql-local/
+mysql-local-data/
+scripts/
+data/
+*.mv.db
+*.trace.db
+
+# Compilación y Gradle
+.gradle/
+build/
+**/build/
+out/
+bin/
+
+# IDEs y sistema operativo
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
