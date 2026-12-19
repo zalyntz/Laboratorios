@@ -1,0 +1,29 @@
+Starting a Gradle Daemon, 2 incompatible and 2 stopped Daemons could not be reused, use --status for details
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+PersistenciaRetoTest > UD3 · Conexión, disponibilidad y metadatos JDBC PASSED
+
+PersistenciaRetoTest > UD3 · Consultas JDBC: todos, por ID, LIKE parametrizado y JOIN PASSED
+
+PersistenciaRetoTest > UD3 · Captura controlada de error de conexión JDBC PASSED
+
+PersistenciaRetoTest > UD4 · Prevención del problema N+1 con LAZY + JOIN FETCH (1 única consulta SQL) PASSED
+
+PersistenciaRetoTest > UD4 · CRUD completo sobre Producto + reglas de negocio PASSED
+
+PersistenciaRetoTest > UD4 · Consultas JPQL y navegación bidireccional Categoria <-> Producto PASSED
+
+PersistenciaRetoTest > UD4 · Transacciones ORM: COMMIT y ROLLBACK sin modificaciones parciales PASSED
+
+PersistenciaRetoTest > UD3 y UD4 · Comodines literales en LIKE y borrado protegido de Categoría PASSED
+
+BUILD SUCCESSFUL in 15s
+4 actionable tasks: 4 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

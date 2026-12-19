@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <!--
+        UD4 · Tarea 1: Configuración de la unidad de persistencia ORM (Hibernate 6 / JPA 3.1).
+        Las credenciales, driver y URL JDBC NO se fijan en este archivo: se inyectan
+        dinámicamente desde JpaUtil reutilizando ConexionJDBC.obtenerPropiedadesJpa().
+    -->
+    <persistence-unit name="CodeNixPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.codenix.reto.orm.model.Categoria</class>
+        <class>com.codenix.reto.orm.model.Producto</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- 'validate' comprueba que el mapeo JPA coincide exactamente con las tablas reales del RETO -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.highlight_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

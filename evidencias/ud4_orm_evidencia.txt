@@ -1,0 +1,93 @@
+=====================================================================================
+  UD4 · LABORATORIO 2: PERSISTENCIA, CRUD Y TRANSACCIONES ORM (Hibernate 6 / JPA)
+=====================================================================================
+
+[1] VERIFICACIÓN DE CONFIGURACIÓN ORM (validate) Y COUNT INICIAL:
+    Categorías existentes en BD : 4
+    Productos existentes en BD  : 12
+
+[2] OPERACIÓN READ (todos los objetos y búsqueda por identificador):
+  2.a) Listado completo mediante ORM (JOIN FETCH):
+       Producto{id=1, ref='PROD-001', nombre='Televisor QLED 4k 55 pulgadas', color='Marrón', precio=499.88 EUR, stock=8, categoria='Periféricos'}
+       Producto{id=2, ref='PROD-002', nombre='PC Gaming Intel', color='Marrón', precio=2188.88 EUR, stock=20, categoria='Sobremesas'}
+       Producto{id=3, ref='PROD-003', nombre='Placa base MSI', color='Negro', precio=189.90 EUR, stock=30, categoria='Componentes'}
+       Producto{id=4, ref='PROD-004', nombre='Teclado gaming RGB', color='Blanco', precio=59.95 EUR, stock=35, categoria='Periféricos'}
+       Producto{id=5, ref='PROD-005', nombre='Procesador Intel Core i7', color='Plata', precio=329.00 EUR, stock=16, categoria='Componentes'}
+       Producto{id=6, ref='PROD-006', nombre='Tarjeta gráfica RTX 4060', color='Negro', precio=319.90 EUR, stock=52, categoria='Componentes'}
+       Producto{id=7, ref='PROD-007', nombre='Memoria RAM DDR5 16 GB', color='Negro', precio=74.50 EUR, stock=12, categoria='Componentes'}
+       Producto{id=8, ref='PROD-008', nombre='SSD NVMe 1 TB', color='Negro', precio=69.99 EUR, stock=21, categoria='Componentes'}
+       Producto{id=9, ref='PROD-009', nombre='Monitor gaming 27 pulgadas 165 Hz', color='Negro', precio=229.00 EUR, stock=4, categoria='Periféricos'}
+       Producto{id=10, ref='PROD-010', nombre='Ratón gaming inalámbrico', color='Blanco', precio=39.90 EUR, stock=15, categoria='Periféricos'}
+       Producto{id=11, ref='PROD-011', nombre='Fuente de alimentación 750 W', color='Negro', precio=99.95 EUR, stock=65, categoria='Componentes'}
+       Producto{id=12, ref='PROD-012', nombre='Auriculares gaming con micrófono', color='Negro', precio=49.90 EUR, stock=5, categoria='Periféricos'}
+  2.b) Búsqueda por ID existente (id = 1):
+       Producto{id=1, ref='PROD-001', nombre='Televisor QLED 4k 55 pulgadas', color='Marrón', precio=499.88 EUR, stock=8, categoria='Periféricos'}
+  2.c) Búsqueda por ID inexistente (id = 999):
+       Resultado para id = 999 -> null (gestionado sin error)
+
+[3] OPERACIÓN CREATE (alta de nuevo objeto con ID autogenerado por MySQL):
+    Creado correctamente -> Producto{id=18, ref='PROD-900', nombre='Portátil Gaming CodeNix 16', color='Negro', precio=1499.90 EUR, stock=12, categoria='Portátiles'}
+    COUNT de productos tras CREATE: 13
+
+[4] OPERACIÓN UPDATE (modificación de precio y stock sobre el objeto creado):
+    Recargado desde MySQL tras UPDATE -> Producto{id=18, ref='PROD-900', nombre='Portátil Gaming CodeNix 16', color='Negro', precio=1399.00 EUR, stock=15, categoria='Portátiles'}
+
+[5] COMPROBACIÓN DE REGLAS DE NEGOCIO (casos de error controlados):
+       [OK - REGLA APLICADA] Precio negativo o cero -> El precio del producto debe ser mayor que 0 EUR (valor recibido: -15.00).
+       [OK - REGLA APLICADA] Stock negativo -> El stock del producto no puede ser negativo (valor recibido: -4).
+       [OK - REGLA APLICADA] Referencia duplicada (PROD-001) -> Ya existe un producto registrado con la referencia 'PROD-001'.
+       [OK - REGLA APLICADA] Categoría inexistente -> La categoría 'CategoriaInexistente' no existe en la base de datos.
+       [OK - REGLA APLICADA] Alta en categoría inactiva ('Portátiles') -> La categoría 'Portátiles' está inactiva y no admite productos.
+       [OK - REGLA APLICADA] Eliminar categoría con productos asociados ('Componentes') -> No se puede eliminar la categoría 'Componentes' porque mantiene 6 productos asociados (ON DELETE RESTRICT).
+
+[6] CONSULTAS JPQL Y GESTIÓN DE RELACIONES ENTRE ENTIDADES (Tarea 4):
+  6.a) Navegación Categoria -> Productos ('Componentes', 6 productos asociados):
+       - PROD-003 | Placa base MSI (189.90 EUR)
+       - PROD-005 | Procesador Intel Core i7 (329.00 EUR)
+       - PROD-006 | Tarjeta gráfica RTX 4060 (319.90 EUR)
+       - PROD-007 | Memoria RAM DDR5 16 GB (74.50 EUR)
+       - PROD-008 | SSD NVMe 1 TB (69.99 EUR)
+       - PROD-011 | Fuente de alimentación 750 W (99.95 EUR)
+  6.b) Búsqueda JPQL por atributo significativo (nombre contiene 'gaming'):
+       - Producto{id=2, ref='PROD-002', nombre='PC Gaming Intel', color='Marrón', precio=2188.88 EUR, stock=20, categoria='Sobremesas'}
+       - Producto{id=4, ref='PROD-004', nombre='Teclado gaming RGB', color='Blanco', precio=59.95 EUR, stock=35, categoria='Periféricos'}
+       - Producto{id=9, ref='PROD-009', nombre='Monitor gaming 27 pulgadas 165 Hz', color='Negro', precio=229.00 EUR, stock=4, categoria='Periféricos'}
+       - Producto{id=10, ref='PROD-010', nombre='Ratón gaming inalámbrico', color='Blanco', precio=39.90 EUR, stock=15, categoria='Periféricos'}
+       - Producto{id=12, ref='PROD-012', nombre='Auriculares gaming con micrófono', color='Negro', precio=49.90 EUR, stock=5, categoria='Periféricos'}
+       - Producto{id=18, ref='PROD-900', nombre='Portátil Gaming CodeNix 16', color='Negro', precio=1399.00 EUR, stock=15, categoria='Portátiles'}
+       Búsqueda JPQL con comodín literal '100%' (escapado): 0 coincidencias
+  6.c) Búsqueda JPQL por rango de precios (50.00 EUR a 200.00 EUR):
+       - Producto{id=4, ref='PROD-004', nombre='Teclado gaming RGB', color='Blanco', precio=59.95 EUR, stock=35, categoria='Periféricos'}
+       - Producto{id=8, ref='PROD-008', nombre='SSD NVMe 1 TB', color='Negro', precio=69.99 EUR, stock=21, categoria='Componentes'}
+       - Producto{id=7, ref='PROD-007', nombre='Memoria RAM DDR5 16 GB', color='Negro', precio=74.50 EUR, stock=12, categoria='Componentes'}
+       - Producto{id=11, ref='PROD-011', nombre='Fuente de alimentación 750 W', color='Negro', precio=99.95 EUR, stock=65, categoria='Componentes'}
+       - Producto{id=3, ref='PROD-003', nombre='Placa base MSI', color='Negro', precio=189.90 EUR, stock=30, categoria='Componentes'}
+  6.d) Modificación de relación respetando reglas (reasignar categoría a 'Sobremesas'):
+       Reasignado -> Producto{id=18, ref='PROD-900', nombre='Portátil Gaming CodeNix 16', color='Negro', precio=1399.00 EUR, stock=15, categoria='Sobremesas'}
+       [OK - REGLA APLICADA] Reasignar a la misma categoría actual ('Sobremesas') -> El producto 'PROD-900' ya pertenece a la categoría 'Sobremesas'.
+
+[7] GESTIÓN DE TRANSACCIONES ORM (Tarea 5 · COMMIT y ROLLBACK):
+  7.a) Transacción 1 (FALLO Y ROLLBACK en pedido pack multi-producto):
+       Stock ANTES -> Placa base MSI (id=3): 30 | Monitor 27" (id=9): 4
+       [ROLLBACK EJECUTADO] Motivo: Fallo en línea del pack 'Monitor gaming 27 pulgadas 165 Hz' (PROD-009): stock disponible=4, solicitado=10. Se revierte todo el pedido.
+       Stock DESPUÉS del ROLLBACK -> Placa base MSI (id=3): 30 (intacto=true) | Monitor 27" (id=9): 4
+  7.b) Transacción 1 (ÉXITO Y COMMIT en pedido pack válido + reposición posterior):
+       [COMMIT OK] Stock actualizado -> Producto{id=18, ref='PROD-900', nombre='Portátil Gaming CodeNix 16', color='Negro', precio=1399.00 EUR, stock=12, categoria='Sobremesas'}
+       [COMMIT OK] Stock actualizado -> Producto{id=3, ref='PROD-003', nombre='Placa base MSI', color='Negro', precio=189.90 EUR, stock=28, categoria='Componentes'}
+  7.c) Transacción 2 (ÉXITO Y COMMIT en alta atómica de Categoría + 2 Productos):
+       [COMMIT OK] Creada Categoria{id=7, nombre='Streaming y Creación', activa=true} | Total categorías=5, Total productos=15
+  7.d) Transacción 2 (FALLO Y ROLLBACK en alta atómica por restricción UNIQUE en 2º producto):
+       [ROLLBACK EJECUTADO] Excepción capturada: ConstraintViolationException
+       Contadores ANTES=5/15 | DESPUÉS=5/15
+       ¿Quedó guardada la categoría 'Realidad Virtual'? false
+       ¿Quedó guardado el primer producto 'PROD-850'?   false
+
+[8] OPERACIÓN DELETE Y LIMPIEZA DE REGISTROS DE PRUEBA:
+    Eliminar producto creado (id=18): true
+    Eliminar producto inexistente (id=9999): false
+    Eliminar categoría de prueba 'Streaming y Creación' y su lote: true
+    COUNT FINAL -> Categorías: 4 | Productos: 12
+
+=====================================================================================
+  FIN DE LAS COMPROBACIONES DEL LABORATORIO 2 (UD4 · ORM)
+=====================================================================================
